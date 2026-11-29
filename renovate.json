@@ -1,20 +1,43 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":dependencyDashboard"],
-  "labels": ["dependencies"],
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard"
+  ],
+  "labels": [
+    "dependencies"
+  ],
   "prHourlyLimit": 4,
   "prConcurrentLimit": 10,
   "packageRules": [
     {
       "description": "The docs site (requirements-docs.txt)",
-      "matchFileNames": ["requirements-docs.txt"],
+      "matchFileNames": [
+        "requirements-docs.txt"
+      ],
       "commitMessageTopic": "docs dependency {{depName}}"
     },
     {
       "description": "GitHub Actions: one PR for all minor and patch bumps",
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "groupName": "GitHub Actions"
+    },
+    {
+      "description": "chromadb needs onnxruntime, which has no Python 3.15 wheels yet. Stay on 3.14 for the image and tests until it does.",
+      "matchPackageNames": [
+        "python"
+      ],
+      "matchFileNames": [
+        "Dockerfile",
+        ".github/workflows/tests.yml"
+      ],
+      "allowedVersions": "<3.15"
     }
   ]
 }
