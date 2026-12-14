@@ -29,15 +29,15 @@
       "groupName": "GitHub Actions"
     },
     {
-      "description": "chromadb needs onnxruntime, which has no Python 3.15 wheels yet. Stay on 3.14 for the image and tests until it does.",
-      "matchPackageNames": [
-        "python"
-      ],
+      "description": "chromadb needs onnxruntime, which has no Python 3.15 wheels yet. Stay on 3.14 for the image and tests until it does. matchDepNames, because the setup-python dependency's package name is actions/python-versions.",
       "matchFileNames": [
         "Dockerfile",
         ".github/workflows/tests.yml"
       ],
-      "allowedVersions": "<3.15"
+      "allowedVersions": "<3.15",
+      "matchDepNames": [
+        "python"
+      ]
     }
   ]
 }
